@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Authentication Attendance Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-inter antialiased">
+    <div class="relative min-h-screen overflow-hidden gradient-canvas px-4 py-12 md:py-16">
+        <!-- Decorative Aurora -->
+        <span class="aurora aurora--one"></span>
+        <span class="aurora aurora--two"></span>
+        <span class="aurora aurora--three"></span>
+
+        <div class="relative z-10 max-w-5xl mx-auto space-y-12">
+            <!-- Hero Header -->
+            <header class="text-center text-white space-y-4">
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full glass-badge text-sm tracking-wide uppercase letter-space">
+                    Trusted Voice · Instant Attendance
+                </span>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight gradient-text">
+                    Voice Authentication Attendance Studio
+                </h1>
+                <p class="max-w-2xl mx-auto text-base md:text-lg opacity-85">
+                    Deliver a premium voice-first experience that captures student presence in seconds. Record, authenticate, and celebrate accurate attendance in a single elegant workflow.
+                </p>
+            </header>
+
+            <div class="md:grid md:grid-cols-5 gap-8 lg:gap-10 items-start">
+                <!-- Main Interaction Card -->
+                <section class="md:col-span-3 space-y-8">
+                    <div class="glass-card shadow-3xl p-8 md:p-10 space-y-10">
+                        <!-- Card Header -->
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                            <div class="flex items-center gap-4">
+                                <div class="icon-bubble">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm uppercase tracking-[0.35em] text-slate-400">Session Control</p>
+                                    <h2 class="text-2xl font-semibold text-slate-900 leading-snug">
+                                        Authenticate &amp; Mark Attendance
+                                    </h2>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="pill pill--accent">VGG16 Model • Live</span>
+                                <span class="pill pill--subtle">Stereo-calibrated · 16kHz</span>
+                            </div>
+                        </div>
+
+                        <!-- Stepper -->
+                        <div class="stepper">
+                            <div class="step" id="stepIdentity" data-state="active">
+                                <div class="step-index">1</div>
+                                <div>
+                                    <p class="step-title">Identify</p>
+                                    <p class="step-caption">Name &amp; semester</p>
+                                </div>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" id="stepVoice" data-state="pending">
+                                <div class="step-index">2</div>
+                                <div>
+                                    <p class="step-title">Capture Voice</p>
+                                    <p class="step-caption">3-second snippet</p>
+                                </div>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" id="stepReview" data-state="pending">
+                                <div class="step-index">3</div>
+                                <div>
+                                    <p class="step-title">Review Result</p>
+                                    <p class="step-caption">Confidence &amp; status</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form -->
+                        <form id="attendanceForm" class="space-y-8">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <!-- Student Name Input -->
+                                <div>
+                                    <label for="studentName" class="input-label">Student Name</label>
+                                    <div class="input-shell">
+                                        <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.121 17.804A9 9 0 1118.364 4.56 9 9 0 015.12 17.804z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        <input 
+                                            type="text"
+                                            id="studentName"
+                                            name="name"
+                                            required
+                                            class="input-control"
+                                            placeholder="Enter your name"
+                                            autocomplete="off"
+                                        >
+                                    </div>
+                                </div>
+
+                                <!-- Semester Dropdown -->
+                                <div>
+                                    <label for="semester" class="input-label">Semester</label>
+                                    <div class="input-shell">
+                                        <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h7"></path>
+                                        </svg>
+                                        <select
+                                            id="semester"
+                                            name="semester"
+                                            required
+                                            class="input-control select-control"
+                                        >
+                                            <option value="">Select semester</option>
+                                            <option value="1">Semester 1</option>
+                                            <option value="2">Semester 2</option>
+                                            <option value="3">Semester 3</option>
+                                            <option value="4">Semester 4</option>
+                                            <option value="5">Semester 5</option>
+                                            <option value="6">Semester 6</option>
+                                            <option value="7">Semester 7</option>
+                                            <option value="8">Semester 8</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-banner">
+                                <div class="info-dot"></div>
+                                <p>
+                                    Tip: pick a quiet corner, speak clearly, and let the waveform paint your voice. A 3-second clip is all we need.
+                                </p>
+                            </div>
+
+                            <!-- Recording Section -->
+                            <div class="record-panel">
+                                <div class="record-panel__header">
+                                    <div class="flex items-center gap-3">
+                                        <span class="record-badge" id="recordingBadge">
+                                            <span class="badge-dot"></span>
+                                            Microphone ready
+                                        </span>
+                                        <span class="record-subtitle" id="recordingSubtitle">
+                                            Calibrated for 3-second capture
+                                        </span>
+                                    </div>
+                                    <button type="button" id="reRecordBtn" class="btn-ghost" disabled>
+                                        Reset clip
+                                    </button>
+                                </div>
+
+                                <div class="record-visual">
+                                    <!-- Audio Waveform Visualization -->
+                                    <div id="waveformContainer" class="hidden waveform-wrapper">
+                                        <canvas id="waveform" class="waveform-canvas"></canvas>
+                                    </div>
+
+                                    <!-- Timer Display -->
+                                    <div id="timerDisplay" class="hidden timer-wrapper">
+                                        <div class="timer-circle">
+                                            <span id="timer">3</span>
+                                        </div>
+                                        <p class="timer-caption">Recording</p>
+                                    </div>
+
+                                    <!-- Recording Status -->
+                                    <div id="recordingStatus">
+                                        <p id="statusText" class="status-text">Ready to capture your voice</p>
+                                    </div>
+                                </div>
+
+                                <div class="record-actions">
+                                    <!-- Record Button -->
+                                    <button 
+                                        type="button"
+                                        id="recordBtn"
+                                        class="btn-gradient btn-record"
+                                    >
+                                        <span class="btn-glow"></span>
+                                        <svg id="recordIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                                            <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                                        </svg>
+                                        <span id="recordBtnText">Record Voice</span>
+                                    </button>
+
+                                    <p class="hint-text">
+                                        Auto-stops after <strong>3 seconds</strong>. Re-record anytime.
+                                    </p>
+                                </div>
+
+                                <!-- Audio Preview -->
+                                <div id="audioPreviewWrapper" class="hidden preview-wrapper">
+                                    <div class="preview-meta">
+                                        <p class="preview-title">Captured Sample</p>
+                                        <div class="preview-stats">
+                                            <span id="previewDuration">3s</span>
+                                            <span id="previewSize">-- KB</span>
+                                        </div>
+                                    </div>
+                                    <audio id="audioPreview" class="preview-player" controls></audio>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button
+                                    type="submit"
+                                    id="submitBtn"
+                                    class="btn-gradient btn-submit"
+                                    disabled
+                                >
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Authenticate &amp; Mark Attendance</span>
+                                </button>
+
+                                <div id="loadingSpinner" class="hidden loading-indicator">
+                                    <span class="loader"></span>
+                                    <span>Processing authentication...</span>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Result Display -->
+                        <div id="resultContainer" class="hidden space-y-6">
+                            <div id="successMessage" class="result-card result-card--success hidden">
+                                <div class="result-icon success-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="currentColor" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10Zm-1.2-6.2 6-6a1 1 0 1 0-1.414-1.414L10.8 13.172l-2.186-2.185a1 1 0 0 0-1.415 1.414l2.894 2.894a1 1 0 0 0 1.414 0Z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="result-title" id="successText">Authenticated successfully! Marked Present.</p>
+                                    <p class="result-subtitle">Attendance recorded instantly.</p>
+                                </div>
+                            </div>
+
+                            <div id="errorMessage" class="result-card result-card--error hidden">
+                                <div class="result-icon error-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="currentColor" d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20Zm.75-5.5h-1.5v1.5h1.5v-1.5Zm0-9h-1.5v7.5h1.5V7.5Z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="result-title" id="errorText">Authentication failed or name mismatch.</p>
+                                    <p class="result-subtitle">Please verify your details and try again.</p>
+                                </div>
+                            </div>
+
+                            <div class="result-grid">
+                                <div class="result-info">
+                                    <p class="info-label">Student</p>
+                                    <p class="info-value" id="resultName">--</p>
+                                </div>
+                                <div class="result-info">
+                                    <p class="info-label">Semester</p>
+                                    <p class="info-value" id="resultSemester">--</p>
+                                </div>
+                                <div class="result-info">
+                                    <p class="info-label">Status</p>
+                                    <span class="status-pill" id="resultStatus">--</span>
+                                </div>
+                            </div>
+
+                            <div class="confidence-card">
+                                <div class="confidence-header">
+                                    <div>
+                                        <p class="confidence-title">Model Confidence</p>
+                                        <p class="confidence-caption" id="confidenceText">Confidence score will appear here.</p>
+                                    </div>
+                                    <span class="confidence-value" id="confidenceValue">--%</span>
+                                </div>
+                                <div class="confidence-meter">
+                                    <div class="confidence-track">
+                                        <div class="confidence-fill" id="confidenceBar"></div>
+                                    </div>
+                                </div>
+                                <div class="predicted-chip hidden" id="predictedLabel">Predicted as —</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Insights & Guidance -->
+                <aside class="md:col-span-2 space-y-6">
+                    <div class="info-card">
+                        <div class="info-card__header">
+                            <div>
+                                <p class="info-subtitle">Live Session Checklist</p>
+                                <h3 class="info-title">Best Practices</h3>
+                            </div>
+                            <span class="pill pill--accent-light">~ 40s total</span>
+                        </div>
+                        <ul class="info-list">
+                            <li>
+                                <span class="info-dot"></span>
+                                <div>
+                                    <p class="info-item-title">Complete your profile details</p>
+                                    <p class="info-item-desc">Accurate name and semester ensure correct mapping with trained voice samples.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="info-dot"></span>
+                                <div>
+                                    <p class="info-item-title">Hold a consistent distance</p>
+                                    <p class="info-item-desc">Keep the microphone 6-8 cm away and speak in your natural tone.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="info-dot"></span>
+                                <div>
+                                    <p class="info-item-title">Watch the waveform</p>
+                                    <p class="info-item-desc">Ensure the amplitude stays balanced—avoid peaking (too loud) or flat lines (too soft).</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card info-card--gradient">
+                        <div>
+                            <p class="info-subtitle text-white/70">Precision Engine</p>
+                            <h3 class="info-title text-white">VGG16 Spectrogram Intelligence</h3>
+                            <p class="info-item-desc text-white/80 mt-2">
+                                Every audio clip becomes a log-mel spectrogram before inference. The pipeline is built for clarity, resilience, and fast response on campus networks.
+                            </p>
+                        </div>
+                        <div class="model-stats">
+                            <div>
+                                <p class="stat-value">0.75+</p>
+                                <p class="stat-label">Confidence threshold</p>
+                            </div>
+                            <div>
+                                <p class="stat-value">~1.2s</p>
+                                <p class="stat-label">Average response</p>
+                            </div>
+                            <div>
+                                <p class="stat-value">100+</p>
+                                <p class="stat-label">Voice samples / student</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3 class="info-title">What happens post-authentication?</h3>
+                        <ol class="timeline">
+                            <li>
+                                <span class="timeline-dot"></span>
+                                <div>
+                                    <p class="timeline-title">Powerful inference</p>
+                                    <p class="timeline-desc">Spectrogram is fed through the trained VGG16 model to identify the closest voice signature.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="timeline-dot"></span>
+                                <div>
+                                    <p class="timeline-title">Smart validation</p>
+                                    <p class="timeline-desc">Confidence score cross-checks the threshold and name match to avoid false positives.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="timeline-dot"></span>
+                                <div>
+                                    <p class="timeline-title">CSV attendance log</p>
+                                    <p class="timeline-desc">Attendance is appended to <code>attendance.csv</code> in real-time for auditing and exports.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </aside>
+            </div>
+
+            <footer class="text-center text-white/80 text-sm">
+                Crafted for the Voice Authentication Attendance System · Built with care for final-year showcases.
+            </footer>
+        </div>
+
+        <div id="toast" class="toast hidden">
+            <span id="toastMessage">Notification</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
